@@ -145,6 +145,28 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 }
 .mobile-toggle { display: none; }
 
+.theme-control { position: relative; }
+.theme-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); width: 210px; z-index: 70;
+  padding: 8px; border: 1px solid var(--gold-dim); border-radius: 5px;
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.theme-menu-title {
+  display: block; padding: 4px 8px 8px; font-size: .62rem; text-transform: uppercase;
+  letter-spacing: .18em; color: var(--gold-dim);
+}
+.theme-option {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 8px; border: 1px solid transparent; border-radius: 4px;
+  background: transparent; color: var(--text-dim); cursor: pointer;
+}
+.theme-option:hover { background: var(--surface-2); border-color: var(--border); }
+.theme-option[aria-checked="true"] { border-color: var(--gold-dim); background: var(--surface-2); }
+.theme-option-glyph { font-size: 1.1rem; color: var(--gold); width: 18px; text-align: center; }
+.theme-option strong { display: block; font-size: .84rem; color: var(--text); font-weight: 600; }
+.theme-option small { display: block; font-size: .68rem; color: var(--muted); }
+.theme-check { margin-left: auto; color: var(--gold-bright); font-size: .8rem; }
+
 /* ---------- Layout ---------- */
 .shell {
   max-width: 1500px; margin: 0 auto; padding: 30px clamp(16px, 3vw, 36px) 90px;

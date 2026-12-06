@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `try{var t=localStorage.getItem('kod-theme');if(t==='parchment'||t==='obsidian')document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem('kod-theme')||'system';var d=(t==='light'||(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches))?'parchment':'obsidian';document.documentElement.dataset.theme=d}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

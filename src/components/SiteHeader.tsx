@@ -6,10 +6,15 @@ import { usePathname, useRouter } from "next/navigation";
 import { allNavItems, navGroups } from "@/lib/nav";
 import { searchIndex } from "@/data/search";
 
+type ThemeMode = "system" | "dark" | "light";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const [theme, setTheme] = useState<"obsidian" | "parchment">("obsidian");
+  const [themeMode, setThemeMode] = useState<ThemeMode>("system");
+  const [resolvedTheme, setResolvedTheme] = useState<"obsidian" | "parchment">("obsidian");
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const themeRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -17,13 +22,44 @@ export function SiteHeader() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "parchment" ? "parchment" : "obsidian");
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("kod-theme");
+    } catch {
+      /* storage may be unavailable */
+    }
+    setThemeMode(stored === "dark" || stored === "light" || stored === "system" ? stored : "system");
   }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    const sync = () => {
+      const next =
+        themeMode === "light" || (themeMode === "system" && media.matches)
+          ? "parchment"
+          : "obsidian";
+      document.documentElement.dataset.theme = next;
+      setResolvedTheme(next);
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [themeMode]);
 
   useEffect(() => {
     setMenuOpen(false);
     setSearchOpen(false);
+    setThemeMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (themeRef.current && !themeRef.current.contains(e.target as Node)) setThemeMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, [themeMenuOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -40,6 +76,7 @@ export function SiteHeader() {
       } else if (e.key === "Escape") {
         setSearchOpen(false);
         setMenuOpen(false);
+        setThemeMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -67,15 +104,14 @@ export function SiteHeader() {
       .slice(0, 40);
   }, [query]);
 
-  const toggleTheme = () => {
-    const next = theme === "obsidian" ? "parchment" : "obsidian";
-    document.documentElement.dataset.theme = next;
+  const applyTheme = (mode: ThemeMode) => {
+    setThemeMode(mode);
     try {
-      localStorage.setItem("kod-theme", next);
+      localStorage.setItem("kod-theme", mode);
     } catch {
       /* storage may be unavailable */
     }
-    setTheme(next);
+    setThemeMenuOpen(false);
   };
 
   const onPaletteKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -122,15 +158,47 @@ export function SiteHeader() {
             <span className="search-label">Search</span>
             <span className="kbd">/</span>
           </button>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "obsidian" ? "parchment" : "obsidian"} theme`}
-            title="Toggle theme"
-          >
-            <span aria-hidden="true">{theme === "obsidian" ? "☀" : "☾"}</span>
-          </button>
+          <div className="theme-control" ref={themeRef}>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setThemeMenuOpen((v) => !v)}
+              aria-haspopup="menu"
+              aria-expanded={themeMenuOpen}
+              aria-label={`Theme: ${themeMode}. Choose a theme`}
+              title="Choose theme"
+            >
+              <span aria-hidden="true">{resolvedTheme === "obsidian" ? "☾" : "☀"}</span>
+            </button>
+            {themeMenuOpen && (
+              <div className="theme-menu" role="menu" aria-label="Theme">
+                <span className="theme-menu-title">Appearance</span>
+                {([
+                  { mode: "system" as ThemeMode, label: "System", hint: "Follows your device" },
+                  { mode: "light" as ThemeMode, label: "Light", hint: "Parchment" },
+                  { mode: "dark" as ThemeMode, label: "Dark", hint: "Obsidian" },
+                ]).map((option) => (
+                  <button
+                    key={option.mode}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={themeMode === option.mode}
+                    className="theme-option"
+                    onClick={() => applyTheme(option.mode)}
+                  >
+                    <span className="theme-option-glyph" aria-hidden="true">
+                      {option.mode === "system" ? "◐" : option.mode === "light" ? "☀" : "☾"}
+                    </span>
+                    <span>
+                      <strong>{option.label}</strong>
+                      <small>{option.hint}</small>
+                    </span>
+                    {themeMode === option.mode && <span className="theme-check" aria-hidden="true">✓</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <button
             type="button"
             className="icon-btn mobile-toggle"

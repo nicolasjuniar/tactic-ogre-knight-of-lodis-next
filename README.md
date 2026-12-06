@@ -73,7 +73,7 @@ Guide text is © the respective authors. **No guide text is reproduced here** �
 
 ## Features
 
-- **Two themes:** Obsidian (dark, default) and Parchment (light). The choice is saved in `localStorage`.
+- **Light and dark themes:** Light is called Parchment and dark is called Obsidian. Use the theme button in the header to choose **System**, **Light** or **Dark**. System follows your device's `prefers-color-scheme` setting and updates live if it changes. The choice is saved in `localStorage` under `kod-theme`.
 - **Global search:** press `/` or `⌘/Ctrl + K`, then type. Arrow keys and Enter navigate results.
 - **Per-page filters:** every long list can be filtered by text and category without a network request.
 - **Type-safe data:** all records live in `src/data` and are typed in `src/lib/types.ts`.
