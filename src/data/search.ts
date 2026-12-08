@@ -7,7 +7,8 @@ import { emblems } from "./emblems";
 import { quests } from "./quests";
 import { endings, itemSets, specialItems, tips } from "./secrets";
 import { battles } from "./battles";
-import { biorhythmBasics, elements } from "./mechanics";
+import { biorhythmBasics, elements, controls } from "./mechanics";
+import { enemies } from "./bestiary";
 
 export const searchIndex: SearchEntry[] = [
   ...characters.map((c) => ({
@@ -100,6 +101,20 @@ export const searchIndex: SearchEntry[] = [
     section: "Mechanics",
     excerpt: b.meaning,
     tags: ["Biorhythm"],
+  })),
+  ...enemies.map((e) => ({
+    title: e.name,
+    href: "/bestiary",
+    section: "Bestiary",
+    excerpt: `${e.classes.join(" / ")} · Level ${e.minLevel === e.maxLevel ? e.minLevel : `${e.minLevel}–${e.maxLevel}`} · ${e.elements.join(", ")}`,
+    tags: ["Enemy", ...e.classes, ...e.elements],
+  })),
+  ...controls.map((g) => ({
+    title: `Controls: ${g.context}`,
+    href: "/mechanics",
+    section: "Mechanics",
+    excerpt: g.bindings.map((b) => `${b.input} — ${b.action}`).join(". "),
+    tags: ["Controls", "Buttons"],
   })),
   { title: "Sources & Credits", href: "/sources", section: "About", excerpt: "Where the data comes from and how to use this project.", tags: ["Open source"] },
 ];

@@ -1,4 +1,4 @@
-export type SourceKey = "tacticsogre" | "gamefaqs" | "both";
+export type SourceKey = "tacticsogre" | "gamefaqs" | "almars" | "both";
 
 export type Element = "Fire" | "Wind" | "Earth" | "Water" | "Virtue" | "Bane" | "Any" | "None";
 

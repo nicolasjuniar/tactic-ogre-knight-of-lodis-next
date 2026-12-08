@@ -35,6 +35,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { href: "/mechanics", label: "Mechanics", glyph: "XI" },
       { href: "/sources", label: "Sources & Credits", glyph: "XII" },
+      { href: "/bestiary", label: "Bestiary", glyph: "XIII" },
     ],
   },
 ];

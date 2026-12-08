@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import {
   calendar, biorhythmBasics, biorhythmFacts, fortuneGroups,
-  persuasionRules, hiringRules, elements, alignments,
+  persuasionRules, hiringRules, elements, alignments, controls,
 } from "@/data/mechanics";
 import { PageHead, SectionHead, ElementTag } from "@/components/Ui";
 import type { Element } from "@/lib/types";
@@ -15,7 +15,7 @@ export default function MechanicsPage() {
         eyebrow="Appendices · XI"
         title="Hidden Mechanics"
         description="The systems the game never explains: the biorhythm sine wave behind your fortune, the hidden Luck stat, persuasion probabilities, hiring costs and the elemental alignment cycle. The biorhythm model comes from Terence Fergusson's GameFAQs guide and is combined here with the visible tables on tacticsogre.com."
-        sources={["both"]}
+        sources={["both", "almars"]}
       />
 
       <section className="section">
@@ -79,6 +79,27 @@ export default function MechanicsPage() {
       <section className="section">
         <SectionHead title="Hiring" />
         <ul>{hiringRules.map((r) => <li key={r}>{r}</li>)}</ul>
+      </section>
+
+      <section className="section">
+        <SectionHead title="Controls" />
+        <p style={{ color: "var(--text-dim)" }}>
+          Button reference from the dedicated controller list on Almar&apos;s Guides.
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Context</th><th>Input</th><th>Action</th></tr></thead>
+            <tbody>
+              {controls.flatMap((group) => group.bindings.map((b, i) => (
+                <tr key={`${group.context}-${b.input}`}>
+                  {i === 0 ? <td rowSpan={group.bindings.length} className="row-title">{group.context}</td> : null}
+                  <td className="num">{b.input}</td>
+                  <td>{b.action}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="section">

@@ -47,6 +47,23 @@ The live GameFAQs page blocks automated requests, so the guide index and individ
 
 Guide text is © the respective authors. **No guide text is reproduced here** — only factual game data is recorded, paraphrased into original wording. See the in-app [Sources & Credits](src/app/sources/page.tsx) page for the same information presented to readers.
 
+### 3. [Almar's Guides — Knight of Lodis data lists](https://www.almarsguides.com/retro/walkthroughs/gba/games/tacticsogretheknightoflodis/)
+
+A third, dedicated reference discovered during a later research pass. Its author extracted the lists directly from the game ROM and cross-checked them against other sources. Used for:
+
+- the enemy bestiary (name, class, level range, element, alignment and gender for 85 names / 554 ROM entries)
+- class movement values
+- controller layout and button combinations
+- an independent growth cross-check: 29 of 31 comparable classes match the tacticsogre.com numbers exactly, and named bosses match the GameFAQs war trophy guide
+
+Four characters have different element or alignment values between the GameFAQs character guide and this ROM list (Cybil, Lobelia, Glycinia and Saia). The wiki shows both readings rather than silently choosing one.
+
+Content is © Almar's Guides. Only factual values are recorded; source wording is not copied.
+
+### Why not Wikipedia
+
+No Wikipedia article was used. Its coverage is general and cannot supply class growth tables, ROM-derived enemy data, shop inventories or per-battle rewards. Every source above is dedicated specifically to this game.
+
 ### Merge rules
 
 - Facts present in both sources were cross-checked.
@@ -68,7 +85,8 @@ Guide text is © the respective authors. **No guide text is reproduced here** �
 | Quests | `/quests` | Unlocks, fees, turn rewards and prize ranks A–J |
 | Secrets & Endings | `/secrets` | Tips, codes, treasure, fortune teller, item sets, endings |
 | Multiplayer | `/multiplayer` | Trading, Vs. Mode scoring, prizes and team building |
-| Mechanics | `/mechanics` | Biorhythm, Luck, calendar, persuasion, hiring, elements |
+| Mechanics | `/mechanics` | Biorhythm, Luck, calendar, persuasion, hiring, elements, controls |
+| Bestiary | `/bestiary` | ROM-derived enemy roster with levels, element, alignment and gender |
 | Sources & Credits | `/sources` | Attribution, merge methodology and legal notice |
 
 ## Features

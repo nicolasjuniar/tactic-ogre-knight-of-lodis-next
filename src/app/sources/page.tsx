@@ -46,6 +46,7 @@ export default function SourcesPage() {
               <tr><td>War Trophy List</td><td>X_ProwL</td><td>Per-battle trophy drops and goth payouts</td></tr>
               <tr><td>A+ Ending Guide</td><td>jquisenberry</td><td>Exact A+ requirements</td></tr>
               <tr><td>Base Stats Guide</td><td>Salasar_Elerita</td><td>Cross-check of character growth observations</td></tr>
+              <tr><td>Almar's Guides — Knight of Lodis data lists</td><td>Almar's Guides</td><td>ROM-derived enemy bestiary, class movement values, controller reference, growth cross-check</td></tr>
               <tr><td>tacticsogre.com reference pages</td><td>Landon and contributors</td><td>Classes, items, spells, emblems, quests, secrets, characters, multiplayer</td></tr>
             </tbody>
           </table>
@@ -62,7 +63,8 @@ export default function SourcesPage() {
           <li>Reference tables were read from the Knight of Lodis section of tacticsogre.com: classes, items, spells, emblems, quests, secrets, characters and multiplayer.</li>
           <li>The GameFAQs guide index was consulted through the Internet Archive because the live site blocks automated access.</li>
           <li>Individual guides were read for facts absent from the fan site: biorhythm maths, shop data, character attributes, war trophies and A+ conditions.</li>
-          <li>Overlapping facts were cross-checked. Where sources disagree, the page notes it — for example battle numbering between the trophy guide and the map index.</li>
+          <li>A third dedicated source, Almar's Guides, was added for ROM-derived enemy data, class movement values and controller bindings. Its class growth numbers match the fan-site guide for 29 of 31 comparable classes, and its named bosses match the GameFAQs trophy guide.</li>
+          <li>Overlapping facts were cross-checked. Where sources disagree, the page notes it — for example battle numbering between the trophy guide and the map index, and four character element/alignment values between the character guide and the ROM list.</li>
           <li>Everything was rewritten as original summaries and structured data, with per-page source badges.</li>
         </ol>
       </section>

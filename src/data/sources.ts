@@ -1,5 +1,5 @@
 export interface SourceSite {
-  id: "tacticsogre" | "gamefaqs";
+  id: "tacticsogre" | "gamefaqs" | "almars";
   name: string;
   url: string;
   description: string;
@@ -43,11 +43,26 @@ export const sources: SourceSite[] = [
     credit:
       "Guide text © the respective authors. Used as factual reference only; no guide text is reproduced here.",
   },
+  {
+    id: "almars",
+    name: "Almar's Guides",
+    url: "https://www.almarsguides.com/retro/walkthroughs/gba/games/tacticsogretheknightoflodis/",
+    description:
+      "A dedicated Knight of Lodis data section whose lists were extracted directly from the game ROM and cross-checked by its author against other sources. It supplies the enemy bestiary, class movement values and controller reference.",
+    usedFor: [
+      "Enemy name, class, level, element, alignment and gender data",
+      "Class movement values",
+      "Controller layout and button combinations",
+      "Cross-check of class growth and boss identities",
+    ],
+    credit: "© Almar's Guides. ROM-derived data is used as factual reference only; page wording is not reproduced.",
+  },
 ];
 
 export const sourceLabels: Record<string, string> = {
   tacticsogre: "tacticsogre.com",
   gamefaqs: "GameFAQs",
+  almars: "Almar's Guides",
   both: "Both sources",
 };
 

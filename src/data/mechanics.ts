@@ -78,6 +78,55 @@ export const elements = [
   { name: "Bane", counters: "Virtue", note: "Unholy magic: draining, charming, necromancy and curses." },
 ];
 
+export interface ControlGroup {
+  context: string;
+  bindings: { input: string; action: string }[];
+}
+
+export const controls: ControlGroup[] = [
+  {
+    context: "General",
+    bindings: [
+      { input: "D-Pad", action: "Select commands and items, position troops and move the cursor" },
+      { input: "A", action: "Scroll through messages" },
+      { input: "L", action: "Shortcut function on the field map" },
+      { input: "R", action: "Open the Command Menu from any screen" },
+      { input: "Start", action: "Suspend during battle; display a character's status" },
+      { input: "Select", action: "Display Help messages" },
+      { input: "Select + Start + A + B", action: "Soft reset" },
+    ],
+  },
+  {
+    context: "Field map / Organize",
+    bindings: [
+      { input: "L", action: "Switch to View Mode for the whole battlefield; press again to return" },
+      { input: "R", action: "Open the Command Menu" },
+      { input: "B", action: "Go back; in View Mode, show detailed enemy status" },
+      { input: "L + A", action: "Shortcut A (configured in System > Option)" },
+      { input: "L + B", action: "Shortcut B (configured in System > Option)" },
+    ],
+  },
+  {
+    context: "Command Menu (R)",
+    bindings: [
+      { input: "L", action: "View the Winning Condition" },
+      { input: "R", action: "View the Losing Condition" },
+      { input: "Start", action: "Change the displayed information in View List" },
+      { input: "D-Pad Right", action: "Check equipped items while viewing the expendables list" },
+    ],
+  },
+  {
+    context: "Character commands",
+    bindings: [
+      { input: "Attack", action: "Strike an enemy with a weapon or bare hands" },
+      { input: "Spell/Special", action: "Attack with a spell or special skill" },
+      { input: "Item", action: "Use an expendable item" },
+      { input: "Persuade", action: "Convince an adjacent enemy to switch sides" },
+      { input: "Standby", action: "End the character's turn" },
+    ],
+  },
+];
+
 export const alignments = [
   { name: "Lawful", short: "L", note: "Orderly and sacred; required by Knights, Clerics, Priests, Valkyries and Angel Knights." },
   { name: "Neutral", short: "N", note: "Balanced; opens many classes including Wizards and Priests." },

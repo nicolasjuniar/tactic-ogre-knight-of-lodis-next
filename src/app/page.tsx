@@ -6,6 +6,7 @@ import { spells } from "@/data/spells";
 import { emblems } from "@/data/emblems";
 import { battles } from "@/data/battles";
 import { sources, gameMeta } from "@/data/sources";
+import { enemyCount } from "@/data/bestiary";
 import { Sigil, SectionHead } from "@/components/Ui";
 
 export default function HomePage() {
@@ -16,6 +17,7 @@ export default function HomePage() {
     { href: "/spells", num: String(spells.length).padStart(2, "0"), title: "Spells", text: "Six elements and every attack, support and summon." },
     { href: "/emblems", num: String(emblems.length).padStart(2, "0"), title: "Emblems", text: "How to earn each one and what it changes." },
     { href: "/atlas", num: String(battles.length).padStart(2, "0"), title: "Battle Atlas", text: "Every story battle, both routes, and war trophies." },
+    { href: "/bestiary", num: String(enemyCount).padStart(2, "0"), title: "Bestiary", text: "ROM-derived enemy roster with levels and attributes." },
   ];
 
   return (
@@ -63,7 +65,7 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <SectionHead title="Two sources, one reference" />
+        <SectionHead title="Three sources, one reference" />
         <div className="card-grid">
           {sources.map((s) => (
             <article className="source-card" key={s.id}>
@@ -78,9 +80,9 @@ export default function HomePage() {
         <div className="callout">
           <strong>How the merge works.</strong> The fan site supplies the broad reference tables —
           classes, item stats, emblems, quests and secrets. GameFAQs guides fill in the gaps:
-          hidden biorhythm maths, shop prices and availability, character elements and alignments,
-          per-battle war trophies, and the exact A+ ending conditions. Each page marks which
-          source supplied which fact.
+          hidden biorhythm maths, shop prices, character attributes, war trophies and A+ conditions.
+          Almar's Guides adds ROM-derived enemy data, movement values and controls, and acts as an
+          independent accuracy check. Where sources disagree, the wiki shows both readings.
         </div>
       </section>
 

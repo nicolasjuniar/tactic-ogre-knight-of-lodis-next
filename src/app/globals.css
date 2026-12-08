@@ -297,6 +297,7 @@ td strong { color: var(--text); font-weight: 600; }
 .source-row .label { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-right: 5px; }
 .dot.gamefaqs { background: var(--water); }
+.dot.almars { background: var(--crimson); }
 .dot.both { background: linear-gradient(90deg, var(--gold) 50%, var(--water) 50%); }
 
 .stars { color: var(--gold); letter-spacing: 2px; font-size: .85rem; }
